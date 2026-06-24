@@ -1,2 +1,17 @@
 # EchoCraft Laucher
-Your new Launcher that has it all. You name it, it has it.
+# 重要提示：本项目参考 PCL2 PCLCE 的功能并加以改进，尊重原创！！！
+
+## 1.0 Release
+    *有了想法
+
+## 1.1 Release
+    *添加了首页及侧边栏，奠定了win11 fluent的基调
+    *添加了java检测及启动选项
+    *添加了多线程下载功能及管理页面
+
+## 1.2 Release
+    *添加了查询mod、整合包、资源包、投影的查询及下载功能
+    *添加了首页的新闻板块
+    *添加了个性化功能
+    *添加了毛玻璃选项
+    *添加了导入整合包功能
