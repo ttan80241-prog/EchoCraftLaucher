@@ -1,0 +1,519 @@
+<Page x:Class="EchoCL.UI.Pages.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:ctrls="clr-namespace:EchoCL.UI.Controls"
+      mc:Ignorable="d"
+      d:DesignHeight="700" d:DesignWidth="1000"
+      Background="{DynamicResource ThemeBackground}"
+      Title="设置">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="1"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="1" Background="{DynamicResource BorderLightBrush}" HorizontalAlignment="Stretch"/>
+
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,12,0,0">
+                <TextBlock Text="游戏" Margin="13,5,5,3" FontSize="12"
+                           Foreground="{DynamicResource TextTertiaryBrush}"/>
+                <RadioButton Content="启动设置" GroupName="SettingsNav"
+                             Style="{StaticResource NavRadioButton}"
+                             IsChecked="{Binding SelectedCategory, Converter={StaticResource IntToBoolConverter}, ConverterParameter=0}"
+                             Command="{Binding SelectCategoryCommand}" CommandParameter="0"/>
+                <RadioButton Content="Java" GroupName="SettingsNav"
+                             Style="{StaticResource NavRadioButton}"
+                             IsChecked="{Binding SelectedCategory, Converter={StaticResource IntToBoolConverter}, ConverterParameter=1}"
+                             Command="{Binding SelectCategoryCommand}" CommandParameter="1"/>
+                <RadioButton Content="游戏管理" GroupName="SettingsNav"
+                             Style="{StaticResource NavRadioButton}"
+                             IsChecked="{Binding SelectedCategory, Converter={StaticResource IntToBoolConverter}, ConverterParameter=2}"
+                             Command="{Binding SelectCategoryCommand}" CommandParameter="2"/>
+
+                <TextBlock Text="启动器" Margin="13,15,5,3" FontSize="12"
+                           Foreground="{DynamicResource TextTertiaryBrush}"/>
+                <RadioButton Content="个性化" GroupName="SettingsNav"
+                             Style="{StaticResource NavRadioButton}"
+                             IsChecked="{Binding SelectedCategory, Converter={StaticResource IntToBoolConverter}, ConverterParameter=3}"
+                             Command="{Binding SelectCategoryCommand}" CommandParameter="3"/>
+                <RadioButton Content="路径设置" GroupName="SettingsNav"
+                             Style="{StaticResource NavRadioButton}"
+                             IsChecked="{Binding SelectedCategory, Converter={StaticResource IntToBoolConverter}, ConverterParameter=4}"
+                             Command="{Binding SelectCategoryCommand}" CommandParameter="4"/>
+                <RadioButton Content="下载设置" GroupName="SettingsNav"
+                             Style="{StaticResource NavRadioButton}"
+                             IsChecked="{Binding SelectedCategory, Converter={StaticResource IntToBoolConverter}, ConverterParameter=5}"
+                             Command="{Binding SelectCategoryCommand}" CommandParameter="5"/>
+                <RadioButton Content="日志设置" GroupName="SettingsNav"
+                             Style="{StaticResource NavRadioButton}"
+                             IsChecked="{Binding SelectedCategory, Converter={StaticResource IntToBoolConverter}, ConverterParameter=6}"
+                             Command="{Binding SelectCategoryCommand}" CommandParameter="6"/>
+                <RadioButton Content="窗口设置" GroupName="SettingsNav"
+                             Style="{StaticResource NavRadioButton}"
+                             IsChecked="{Binding SelectedCategory, Converter={StaticResource IntToBoolConverter}, ConverterParameter=7}"
+                             Command="{Binding SelectCategoryCommand}" CommandParameter="7"/>
+
+                <TextBlock Text="关于" Margin="13,15,5,3" FontSize="12"
+                           Foreground="{DynamicResource TextTertiaryBrush}"/>
+                <RadioButton Content="关于" GroupName="SettingsNav"
+                             Style="{StaticResource NavRadioButton}"
+                             IsChecked="{Binding SelectedCategory, Converter={StaticResource IntToBoolConverter}, ConverterParameter=8}"
+                             Command="{Binding SelectCategoryCommand}" CommandParameter="8"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="25,10,25,20">
+                <StackPanel Visibility="{Binding SelectedCategory, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=0}">
+                    <TextBlock Text="启动设置" FontSize="24" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="内存设置" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="60"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="最小内存" VerticalAlignment="Center" FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBox Grid.Column="1" Text="{Binding DefaultMinMemory}" Style="{StaticResource FluentTextBox}"/>
+                                <TextBlock Grid.Column="2" Text="MB" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"
+                                           Foreground="{DynamicResource TextTertiaryBrush}"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="60"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="最大内存" VerticalAlignment="Center" FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBox Grid.Column="1" Text="{Binding DefaultMaxMemory}" Style="{StaticResource FluentTextBox}"/>
+                                <TextBlock Grid.Column="2" Text="MB" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"
+                                           Foreground="{DynamicResource TextTertiaryBrush}"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="GC类型" VerticalAlignment="Center" FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <ComboBox Grid.Column="1" ItemsSource="{Binding AvailableGcTypes}"
+                                          SelectedItem="{Binding GcType}" Width="200" HorizontalAlignment="Left"
+                                          Style="{StaticResource FluentComboBox}"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="JVM参数" VerticalAlignment="Center" FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBox Grid.Column="1" Text="{Binding CustomVmArgs}" Style="{StaticResource FluentTextBox}"
+                                         Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                            </Grid>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="游戏参数" VerticalAlignment="Top" FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBox Grid.Column="1" Text="{Binding CustomGameArgs}" Style="{StaticResource FluentTextBox}"
+                                         Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding SelectedCategory, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=1}">
+                    <TextBlock Text="Java设置" FontSize="24" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Java路径" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding DefaultJavaPath}" Style="{StaticResource FluentTextBox}" IsReadOnly="True"/>
+                                <Button Grid.Column="1" Content="浏览" Style="{StaticResource DefaultButton}" Margin="8,0,0,0"
+                                        Command="{Binding ChooseJavaPathCommand}"/>
+                                <Button Grid.Column="2" Content="打开" Style="{StaticResource DefaultButton}" Margin="8,0,0,0"
+                                        Command="{Binding OpenFolderCommand}" CommandParameter="JreStorage"/>
+                            </Grid>
+                            <TextBlock Text="自动选择最佳Java版本运行游戏" FontSize="12"
+                                       Foreground="{DynamicResource TextTertiaryBrush}" Margin="0,0,0,8"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding SelectedCategory, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=2}">
+                    <TextBlock Text="游戏管理" FontSize="24" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="游戏文件管理" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                            <TextBlock Text="在此处管理游戏版本和存档文件" FontSize="13"
+                                       Foreground="{DynamicResource TextTertiaryBrush}" Margin="0,0,0,12"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding SelectedCategory, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=3}">
+                    <TextBlock Text="个性化" FontSize="24" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="基础设置" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                            <Grid Height="28" Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="主题模式" VerticalAlignment="Center" FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <ComboBox Grid.Column="1" ItemsSource="{Binding AvailableThemes}"
+                                          SelectedItem="{Binding SelectedTheme}" Width="150" HorizontalAlignment="Left"
+                                          Style="{StaticResource FluentComboBox}"/>
+                                <TextBlock Grid.Column="2" Text="主题色" VerticalAlignment="Center" Margin="20,0,12,0" FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <ComboBox Grid.Column="3" ItemsSource="{Binding AvailableThemeColors}"
+                                          SelectedItem="{Binding ThemeColor}" Width="150" HorizontalAlignment="Left"
+                                          Style="{StaticResource FluentComboBox}"/>
+                            </Grid>
+                            <CheckBox Content="跟随系统主题" IsChecked="{Binding FollowSystemTheme}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <CheckBox Content="显示启动器Logo" IsChecked="{Binding ShowLauncherLogo}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <CheckBox Content="锁定窗口大小" IsChecked="{Binding LockWindowSize}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <CheckBox Content="显示启动提示" IsChecked="{Binding ShowLaunchingHint}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <Grid Height="28" Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="50"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="启动器透明度" VerticalAlignment="Center" FontSize="13" Margin="0,0,20,0"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <Slider Grid.Column="1" Minimum="20" Maximum="100" Value="{Binding UiLauncherOpacity}"
+                                        IsSnapToTickEnabled="True" TickFrequency="5"/>
+                                <TextBlock Grid.Column="2" Text="{Binding UiLauncherOpacity, StringFormat={}{0}%}"
+                                           VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="12"
+                                           Foreground="{DynamicResource TextTertiaryBrush}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="字体" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="全局字体" VerticalAlignment="Center" FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <ComboBox Grid.Column="1" ItemsSource="{Binding AvailableFontFamilies}"
+                                          SelectedItem="{Binding FontFamily}" Width="200" HorizontalAlignment="Left"
+                                          Style="{StaticResource FluentComboBox}"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="50"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="字体大小" VerticalAlignment="Center" FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <Slider Grid.Column="1" Minimum="10" Maximum="24" Value="{Binding FontSize}"
+                                        IsSnapToTickEnabled="True" TickFrequency="1"/>
+                                <TextBlock Grid.Column="2" Text="{Binding FontSize, StringFormat={}{0}px}"
+                                           VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="12"
+                                           Foreground="{DynamicResource TextTertiaryBrush}"/>
+                            </Grid>
+                            <Border Background="{DynamicResource BgCardAltBrush}" CornerRadius="8" Padding="12" Margin="0,8,0,0">
+                                <TextBlock Text="预览：这是一个字体预览示例 ABC abc 123 !@#"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                           FontFamily="{Binding FontFamily}" FontSize="{Binding FontSize}"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="背景" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                            <WrapPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Button Content="选择背景" Style="{StaticResource DefaultButton}" Margin="0,0,8,0"
+                                        Command="{Binding ChooseBackgroundCommand}"/>
+                                <Button Content="清除背景" Style="{StaticResource DefaultButton}" Margin="0,0,8,0"
+                                        Command="{Binding ClearBackgroundCommand}"/>
+                            </WrapPanel>
+                            <CheckBox Content="彩色背景" IsChecked="{Binding BackgroundColorful}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <Grid Height="28" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="50"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="背景透明度" VerticalAlignment="Center" FontSize="13" Margin="0,0,20,0"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <Slider Grid.Column="1" Minimum="0" Maximum="1" Value="{Binding BackgroundOpacity}"
+                                        IsSnapToTickEnabled="True" TickFrequency="0.1"/>
+                                <TextBlock Grid.Column="2" Text="{Binding BackgroundOpacity, StringFormat=P0}"
+                                           VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="12"
+                                           Foreground="{DynamicResource TextTertiaryBrush}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Logo" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                            <Grid Margin="-1,0,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <RadioButton Content="无" IsChecked="{Binding LogoType, Converter={StaticResource IntToBoolConverter}, ConverterParameter=0}"
+                                             GroupName="LogoType" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                                <RadioButton Content="默认" Grid.Column="1"
+                                             IsChecked="{Binding LogoType, Converter={StaticResource IntToBoolConverter}, ConverterParameter=1}"
+                                             GroupName="LogoType" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                                <RadioButton Content="文字" Grid.Column="2"
+                                             IsChecked="{Binding LogoType, Converter={StaticResource IntToBoolConverter}, ConverterParameter=2}"
+                                             GroupName="LogoType" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                                <RadioButton Content="图片" Grid.Column="3"
+                                             IsChecked="{Binding LogoType, Converter={StaticResource IntToBoolConverter}, ConverterParameter=3}"
+                                             GroupName="LogoType" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            </Grid>
+                            <CheckBox Content="左对齐" IsChecked="{Binding LogoLeftAlign}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="-1,8,0,8"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding SelectedCategory, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=4}">
+                    <TextBlock Text="路径设置" FontSize="24" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="游戏路径" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                            <ctrls:PathSettingControl Label="游戏根目录" Path="{Binding GameRootPath, Mode=TwoWay}"
+                                                ChooseCommand="{Binding ChooseFolderCommand}" ChooseParameter="GameRoot"
+                                                OpenCommand="{Binding OpenFolderCommand}" OpenParameter="GameRoot"/>
+                            <ctrls:PathSettingControl Label="实例存储路径" Path="{Binding InstancePath, Mode=TwoWay}"
+                                                ChooseCommand="{Binding ChooseFolderCommand}" ChooseParameter="Instance"
+                                                OpenCommand="{Binding OpenFolderCommand}" OpenParameter="Instance"/>
+                            <ctrls:PathSettingControl Label="日志存储路径" Path="{Binding LogPath, Mode=TwoWay}"
+                                                ChooseCommand="{Binding ChooseFolderCommand}" ChooseParameter="Log"
+                                                OpenCommand="{Binding OpenFolderCommand}" OpenParameter="Log"/>
+                            <ctrls:PathSettingControl Label="下载存储路径" Path="{Binding DownloadPath, Mode=TwoWay}"
+                                                ChooseCommand="{Binding ChooseFolderCommand}" ChooseParameter="Download"
+                                                OpenCommand="{Binding OpenFolderCommand}" OpenParameter="Download"/>
+                            <ctrls:PathSettingControl Label="模组路径" Path="{Binding ModPath, Mode=TwoWay}"
+                                                ChooseCommand="{Binding ChooseFolderCommand}" ChooseParameter="Mod"
+                                                OpenCommand="{Binding OpenFolderCommand}" OpenParameter="Mod"/>
+                            <ctrls:PathSettingControl Label="资源包路径" Path="{Binding ResourcePackPath, Mode=TwoWay}"
+                                                ChooseCommand="{Binding ChooseFolderCommand}" ChooseParameter="ResourcePack"
+                                                OpenCommand="{Binding OpenFolderCommand}" OpenParameter="ResourcePack"/>
+                            <ctrls:PathSettingControl Label="光影路径" Path="{Binding ShaderPackPath, Mode=TwoWay}"
+                                                ChooseCommand="{Binding ChooseFolderCommand}" ChooseParameter="ShaderPack"
+                                                OpenCommand="{Binding OpenFolderCommand}" OpenParameter="ShaderPack"/>
+                            <ctrls:PathSettingControl Label="存档路径" Path="{Binding SavesPath, Mode=TwoWay}"
+                                                ChooseCommand="{Binding ChooseFolderCommand}" ChooseParameter="Saves"
+                                                OpenCommand="{Binding OpenFolderCommand}" OpenParameter="Saves"/>
+                            <ctrls:PathSettingControl Label="截图路径" Path="{Binding ScreenshotPath, Mode=TwoWay}"
+                                                ChooseCommand="{Binding ChooseFolderCommand}" ChooseParameter="Screenshot"
+                                                OpenCommand="{Binding OpenFolderCommand}" OpenParameter="Screenshot"/>
+                            <ctrls:PathSettingControl Label="备份路径" Path="{Binding BackupPath, Mode=TwoWay}"
+                                                ChooseCommand="{Binding ChooseFolderCommand}" ChooseParameter="Backup"
+                                                OpenCommand="{Binding OpenFolderCommand}" OpenParameter="Backup"/>
+                            <ctrls:PathSettingControl Label="Java存储路径" Path="{Binding JreStoragePath, Mode=TwoWay}"
+                                                ChooseCommand="{Binding ChooseFolderCommand}" ChooseParameter="JreStorage"
+                                                OpenCommand="{Binding OpenFolderCommand}" OpenParameter="JreStorage"/>
+                            <ctrls:PathSettingControl Label="启动器数据路径" Path="{Binding LauncherDataPath, Mode=TwoWay}"
+                                                ChooseCommand="{Binding ChooseFolderCommand}" ChooseParameter="LauncherData"
+                                                OpenCommand="{Binding OpenFolderCommand}" OpenParameter="LauncherData"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding SelectedCategory, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=5}">
+                    <TextBlock Text="下载设置" FontSize="24" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="下载设置" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="下载源" VerticalAlignment="Center" FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <ComboBox Grid.Column="1" ItemsSource="{Binding AvailableDownloadMirrors}"
+                                          SelectedItem="{Binding DefaultDownloadMirror}" Width="200" HorizontalAlignment="Left"
+                                          Style="{StaticResource FluentComboBox}"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="80"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="最大线程数" VerticalAlignment="Center" FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBox Grid.Column="1" Text="{Binding MaxDownloadThreads}" Style="{StaticResource FluentTextBox}" Width="100" HorizontalAlignment="Left"/>
+                                <TextBlock Grid.Column="2" Text="线程" VerticalAlignment="Center" FontSize="12"
+                                           Foreground="{DynamicResource TextTertiaryBrush}"/>
+                            </Grid>
+                            <CheckBox Content="断点续传" IsChecked="{Binding EnableBreakpointResume}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <CheckBox Content="自动清理缓存" IsChecked="{Binding AutoCleanCache}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="50"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="缓存清理天数" VerticalAlignment="Center" FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBox Grid.Column="1" Text="{Binding CacheCleanDays}" Style="{StaticResource FluentTextBox}" Width="100" HorizontalAlignment="Left"/>
+                                <TextBlock Grid.Column="2" Text="天" VerticalAlignment="Center" FontSize="12"
+                                           Foreground="{DynamicResource TextTertiaryBrush}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding SelectedCategory, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=6}">
+                    <TextBlock Text="日志设置" FontSize="24" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="日志设置" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                            <CheckBox Content="启用日志面板" IsChecked="{Binding EnableLogPanel}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <CheckBox Content="彩色日志" IsChecked="{Binding EnableLogColors}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="日志级别" VerticalAlignment="Center" FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <ComboBox Grid.Column="1" ItemsSource="{Binding AvailableLogLevels}"
+                                          SelectedItem="{Binding LogLevel}" Width="150" HorizontalAlignment="Left"
+                                          Style="{StaticResource FluentComboBox}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding SelectedCategory, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=7}">
+                    <TextBlock Text="窗口设置" FontSize="24" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="窗口设置" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                    <TextBlock Text="窗口宽度" FontSize="12"
+                                               Foreground="{DynamicResource TextTertiaryBrush}" Margin="0,0,0,4"/>
+                                    <TextBox Text="{Binding WindowWidth}" Style="{StaticResource FluentTextBox}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="窗口高度" FontSize="12"
+                                               Foreground="{DynamicResource TextTertiaryBrush}" Margin="0,0,0,4"/>
+                                    <TextBox Text="{Binding WindowHeight}" Style="{StaticResource FluentTextBox}"/>
+                                </StackPanel>
+                            </Grid>
+                            <CheckBox Content="窗口置顶" IsChecked="{Binding Topmost}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <CheckBox Content="单实例运行" IsChecked="{Binding SingleInstance}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <CheckBox Content="启动游戏后最小化" IsChecked="{Binding MinimizeOnLaunch}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <CheckBox Content="游戏关闭后恢复窗口" IsChecked="{Binding RestoreOnExit}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <CheckBox Content="启用托盘图标" IsChecked="{Binding EnableTrayIcon}"
+                                      Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding SelectedCategory, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=8}">
+                    <TextBlock Text="关于" FontSize="24" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+                    <Border Background="{DynamicResource BgCardBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="EchoCL" FontSize="20" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="版本 1.0.0" FontSize="13"
+                                       Foreground="{DynamicResource TextTertiaryBrush}" Margin="0,0,0,12"/>
+                            <TextBlock Text="全功能Minecraft Java版启动器" FontSize="13"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <Border Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,1,0,0"
+                        Padding="0,16,0,0" Margin="0,8,0,0"
+                        Visibility="{Binding HasChanges, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="您有未保存的更改" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource ThemeAccent}" FontWeight="SemiBold"/>
+                        <Button Grid.Column="1" Content="取消" Style="{StaticResource DefaultButton}"
+                                Padding="24,10" Margin="0,0,8,0" Command="{Binding CancelChangesCommand}"/>
+                        <Button Grid.Column="2" Content="应用" Style="{StaticResource DefaultButton}"
+                                Padding="24,10" Margin="0,0,8,0" Command="{Binding ApplyChangesCommand}"/>
+                        <Button Grid.Column="3" Content="确认" Style="{StaticResource AccentButton}"
+                                Padding="24,10" Command="{Binding ConfirmChangesCommand}"/>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

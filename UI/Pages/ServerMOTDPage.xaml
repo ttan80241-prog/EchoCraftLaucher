@@ -1,0 +1,161 @@
+<Page x:Class="EchoCL.UI.Pages.ServerMOTDPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="600" d:DesignWidth="800"
+      Background="{DynamicResource ThemeBackground}"
+      Title="服务器 MOTD">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button Content="← 返回"
+                Style="{StaticResource DefaultButton}"
+                Padding="12,6"
+                FontSize="12"
+                HorizontalAlignment="Left"
+                Click="BackButton_Click"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,16,0,0">
+                <Border Background="{DynamicResource BgCardBrush}"
+                        BorderBrush="{DynamicResource BorderLightBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="服务器 MOTD 查询" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,16"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Text="{Binding ServerAddress, Mode=TwoWay}"
+                                     Style="{StaticResource FluentTextBox}"
+                                     Padding="12,10"/>
+                            <TextBox Grid.Column="1"
+                                     Text="{Binding ServerPort, Mode=TwoWay}"
+                                     Style="{StaticResource FluentTextBox}"
+                                     Padding="12,10"
+                                     Width="100"
+                                     Margin="8,0,0,0"/>
+                            <Button Grid.Column="2"
+                                    Style="{StaticResource AccentButton}"
+                                    Margin="8,0,0,0"
+                                    Padding="20,10"
+                                    Command="{Binding QueryServerCommand}"
+                                    IsEnabled="{Binding IsQuerying, Converter={StaticResource NotBoolConverter}}">
+                                <TextBlock>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="查询"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsQuerying}" Value="True">
+                                                    <Setter Property="Text" Value="查询中..."/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Button>
+                        </Grid>
+                        <TextBlock Text="{Binding Status}" FontSize="13"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   TextWrapping="Wrap" Margin="0,0,0,16"/>
+
+                        <Grid x:Name="ResultPanel" Visibility="Collapsed">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0"
+                                    Background="{DynamicResource BgCardAltBrush}"
+                                    BorderBrush="{DynamicResource BorderLightBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Width="96"
+                                    Height="96"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Margin="0,0,16,0">
+                                <Image x:Name="ServerIconImage" Stretch="UniformToFill"/>
+                            </Border>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock x:Name="MotdTextBlock" FontSize="16"
+                                           TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="0,0,16,0">
+                                        <TextBlock Text="版本: " Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock x:Name="VersionText" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,16,0">
+                                        <TextBlock Text="玩家: " Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock x:Name="OnlinePlayersText" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="/" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock x:Name="MaxPlayersText" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                        <TextBlock Text="延迟: " Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock x:Name="LatencyText" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="ms" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="{DynamicResource BgCardBrush}"
+                        BorderBrush="{DynamicResource BorderLightBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="20"
+                        Margin="0,16,0,0">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="历史记录" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <Button Grid.Column="1"
+                                    Content="清空"
+                                    Style="{StaticResource DefaultButton}"
+                                    Padding="8,4"
+                                    FontSize="12"
+                                    Command="{Binding ClearHistoryCommand}"/>
+                        </Grid>
+                        <ItemsControl x:Name="HistoryItemsControl" ItemsSource="{Binding HistoryServers}" Margin="0,8,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Content="{Binding}"
+                                            Style="{StaticResource DefaultButton}"
+                                            Padding="12,8"
+                                            HorizontalAlignment="Left"
+                                            Margin="0,2,0,2"
+                                            Command="{Binding DataContext.ConnectHistoryCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                                            CommandParameter="{Binding}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock x:Name="EmptyHistoryText" Text="暂无历史记录"
+                                   Foreground="{DynamicResource TextTertiaryBrush}" Margin="0,8,0,0"
+                                   Visibility="Visible"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

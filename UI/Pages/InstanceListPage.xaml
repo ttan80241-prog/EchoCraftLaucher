@@ -1,0 +1,49 @@
+<Page x:Class="EchoCL.UI.Pages.InstanceListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="版本实例">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="版本实例" FontSize="24" FontWeight="Bold" Foreground="#1A1A1A"/>
+                <TextBlock Text="管理你的 Minecraft 游戏实例" FontSize="13" Foreground="#888888" Margin="0,4,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Content="新建实例"
+                        Style="{StaticResource AccentButton}"
+                        Padding="16,10"
+                        Margin="0,0,8,0"
+                        Command="{Binding CreateInstanceCommand}"/>
+                <Button Content="导入整合包"
+                        Style="{StaticResource DefaultButton}"
+                        Command="{Binding ImportInstanceCommand}"/>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1"
+                Background="#FAFAFA"
+                CornerRadius="12"
+                Padding="20">
+            <Grid>
+                <TextBlock Text="暂无实例，点击上方按钮创建你的第一个游戏实例"
+                           FontSize="14"
+                           Foreground="#999999"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

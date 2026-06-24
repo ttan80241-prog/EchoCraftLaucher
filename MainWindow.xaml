@@ -1,0 +1,177 @@
+<Window x:Class="EchoCL.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EchoCL"
+        mc:Ignorable="d"
+        Title="EchoCL - Minecraft 启动器"
+        Height="720"
+        Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource ThemeBackground}"
+        MinWidth="900" MinHeight="600">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Row="0" Grid.Column="0"
+                Style="{StaticResource CardBorder}"
+                Margin="12,12,6,12">
+            <Grid Margin="16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="0,4,0,24">
+                    <Grid>
+                        <Ellipse Width="44" Height="44" Fill="{DynamicResource ThemeAccent}"
+                                 HorizontalAlignment="Left"/>
+                        <TextBlock Text="Echo" Foreground="White"
+                                   FontSize="18" FontWeight="Bold"
+                                   HorizontalAlignment="Left"
+                                   VerticalAlignment="Center"
+                                   Margin="10,0,0,0"/>
+                    </Grid>
+                    <TextBlock Text="Minecraft 启动器"
+                               FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}"
+                               Margin="0,6,0,0"/>
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <TextBlock Text="主页" FontSize="11" Foreground="{DynamicResource TextTertiaryBrush}"
+                                   FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <ToggleButton x:Name="NavHome" Content="首页"
+                                      Style="{StaticResource NavButton}"
+                                      Margin="0,0,0,4"
+                                      IsChecked="True"
+                                      Click="HomeButton_Click"/>
+                        <ToggleButton x:Name="NavInstances" Content="版本实例"
+                                      Style="{StaticResource NavButton}"
+                                      Margin="0,0,0,4"
+                                      Click="InstanceButton_Click"/>
+                        <ToggleButton x:Name="NavMods" Content="模组中心"
+                                      Style="{StaticResource NavButton}"
+                                      Margin="0,0,0,4"
+                                      Click="ModCenterButton_Click"/>
+                        <ToggleButton x:Name="NavDownload" Content="下载中心"
+                                      Style="{StaticResource NavButton}"
+                                      Margin="0,0,0,4"
+                                      Click="DownloadCenterButton_Click" Checked="NavDownload_Checked"/>
+
+                        <TextBlock Text="工具" FontSize="11" Foreground="{DynamicResource TextTertiaryBrush}"
+                                   FontWeight="SemiBold" Margin="0,16,0,6"/>
+                        <ToggleButton x:Name="NavTools" Content="工具箱"
+                                      Style="{StaticResource NavButton}"
+                                      Margin="0,0,0,4"
+                                      Click="ToolsButton_Click"/>
+
+                        <TextBlock Text="系统" FontSize="11" Foreground="{DynamicResource TextTertiaryBrush}"
+                                   FontWeight="SemiBold" Margin="0,16,0,6"/>
+                        <ToggleButton x:Name="NavSettings" Content="个性化"
+                                      Style="{StaticResource NavButton}"
+                                      Margin="0,0,0,4"
+                                      Click="SettingsButton_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Border Grid.Row="2"
+                        Background="{DynamicResource BgCardAltBrush}"
+                        CornerRadius="8"
+                        Padding="10"
+                        Cursor="Hand"
+                        MouseLeftButtonUp="AccountPanel_Click">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Ellipse Width="36" Height="36" Fill="{DynamicResource TextTertiaryBrush}"/>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0"
+                                    VerticalAlignment="Center">
+                            <TextBlock x:Name="AccountNameText"
+                                       Text="未登录"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="点击管理账号"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource TextTertiaryBrush}"/>
+                        </StackPanel>
+                        <Path Grid.Column="2"
+                              Data="M 0 0 L 4 4 L 8 0 Z"
+                              Fill="{DynamicResource TextTertiaryBrush}"
+                              VerticalAlignment="Center"
+                              Margin="4,0,0,0"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="0" Grid.Column="1"
+                Style="{StaticResource CardBorder}"
+                Margin="6,12,12,12">
+            <Frame x:Name="MainContentFrame"
+                   NavigationUIVisibility="Hidden"
+                   Margin="0"/>
+        </Border>
+
+        <Border Grid.Row="1" Grid.ColumnSpan="2"
+                Background="{DynamicResource BgCardBrush}"
+                BorderBrush="{DynamicResource BorderLightBrush}"
+                BorderThickness="0,1,0,0">
+            <Grid Height="44" Margin="16,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal"
+                            VerticalAlignment="Center" Cursor="Hand"
+                            MouseLeftButtonUp="DownloadBar_Click">
+                    <TextBlock Text="下载" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock x:Name="DownloadStatusText"
+                               Text="暂无下载任务"
+                               FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"
+                               VerticalAlignment="Center"
+                               Margin="12,0,0,0"/>
+                </StackPanel>
+
+                <Grid Grid.Column="1" x:Name="ProgressContainer"
+                      Margin="20,0,20,0"
+                      VerticalAlignment="Center">
+                    <Border Background="{DynamicResource BorderLightBrush}" Height="4" CornerRadius="2"/>
+                    <Border x:Name="ProgressBar"
+                            Background="{DynamicResource ThemeAccent}"
+                            Height="4"
+                            CornerRadius="2"
+                            HorizontalAlignment="Left"
+                            Width="0"/>
+                </Grid>
+
+                <Button Grid.Column="2"
+                        Content="下载管理器"
+                        Style="{StaticResource DefaultButton}"
+                        Padding="10,5"
+                        FontSize="11"
+                        Margin="0,0,12,0"
+                        Click="DownloadManagerButton_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

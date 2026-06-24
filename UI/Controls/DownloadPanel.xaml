@@ -1,0 +1,375 @@
+<UserControl x:Class="EchoCL.UI.Controls.DownloadPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="600">
+
+    <!--
+        下载管理面板控件
+        功能：
+        - 显示当前下载任务列表
+        - 每个任务显示：文件名、进度条、速度、剩余时间、状态
+        - 支持暂停/继续/取消下载
+        - 支持并发下载多个文件
+        - 显示总下载进度
+        采用 Windows 11 Fluent 设计风格
+    -->
+
+    <UserControl.Resources>
+        <!-- 状态颜色 -->
+        <SolidColorBrush x:Key="WaitingColor" Color="#888888"/>
+        <SolidColorBrush x:Key="DownloadingColor" Color="#0078D4"/>
+        <SolidColorBrush x:Key="PausedColor" Color="#FFA500"/>
+        <SolidColorBrush x:Key="CompletedColor" Color="#107C10"/>
+        <SolidColorBrush x:Key="CancelledColor" Color="#888888"/>
+        <SolidColorBrush x:Key="FailedColor" Color="#E81123"/>
+
+        <!-- Fluent 风格按钮 -->
+        <Style x:Key="FluentButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource ThemeForeground}"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{StaticResource ThemeBorder}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="{StaticResource ThemeAccentLight}"/>
+                                <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource ThemeAccent}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="{StaticResource ThemeAccent}"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Border" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 进度条样式 -->
+        <Style x:Key="FluentProgressBar" TargetType="ProgressBar">
+            <Setter Property="Height" Value="6"/>
+            <Setter Property="Background" Value="{StaticResource ThemeBorder}"/>
+            <Setter Property="Foreground" Value="{StaticResource ThemeAccent}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid x:Name="TemplateRoot">
+                            <Border x:Name="PART_Track"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="3"/>
+                            <Border x:Name="PART_Indicator"
+                                    Background="{TemplateBinding Foreground}"
+                                    CornerRadius="3"
+                                    HorizontalAlignment="Left"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 下载任务模板 -->
+        <DataTemplate x:Key="DownloadTaskTemplate">
+            <Border Background="{StaticResource ThemeCardBackground}"
+                    BorderBrush="{StaticResource ThemeBorder}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Margin="0,0,0,8"
+                    Padding="12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- 第一行：文件名和状态 -->
+                    <Grid Grid.Row="0" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 文件名 -->
+                        <TextBlock Grid.Column="0"
+                                   Text="{Binding FileName}"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource ThemeForeground}"
+                                   TextTrimming="CharacterEllipsis"
+                                   VerticalAlignment="Center"/>
+
+                        <!-- 状态标签 -->
+                        <Border Grid.Column="1"
+                                Background="{Binding StatusColor}"
+                                CornerRadius="4"
+                                Padding="8,2"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="{Binding StatusText}"
+                                       FontSize="11"
+                                       FontWeight="SemiBold"
+                                       Foreground="White"/>
+                        </Border>
+                    </Grid>
+
+                    <!-- 第二行：进度条 -->
+                    <Grid Grid.Row="1" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 进度条 -->
+                        <ProgressBar Grid.Column="0"
+                                      Value="{Binding Progress}"
+                                      Maximum="100"
+                                      Style="{StaticResource FluentProgressBar}"
+                                      Height="8"
+                                      VerticalAlignment="Center"/>
+
+                        <!-- 进度百分比 -->
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding ProgressText}"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource ThemeAccent}"
+                                   Margin="8,0,0,0"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <!-- 第三行：速度、剩余时间和操作按钮 -->
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 已下载/总大小 -->
+                        <TextBlock Grid.Column="0"
+                                   FontSize="11"
+                                   Foreground="{StaticResource SecondaryTextColor}"
+                                   VerticalAlignment="Center">
+                            <Run Text="{Binding DownloadedSizeText, Mode=OneWay}"/>
+                            <Run Text=" / "/>
+                            <Run Text="{Binding TotalSizeText, Mode=OneWay}"/>
+                        </TextBlock>
+
+                        <!-- 分隔符 -->
+                        <TextBlock Grid.Column="1"
+                                   Text="|"
+                                   FontSize="11"
+                                   Foreground="{StaticResource ThemeBorder}"
+                                   Margin="8,0"
+                                   VerticalAlignment="Center"/>
+
+                        <!-- 下载速度 -->
+                        <TextBlock Grid.Column="2"
+                                   Text="{Binding SpeedText}"
+                                   FontSize="11"
+                                   Foreground="{StaticResource SecondaryTextColor}"
+                                   VerticalAlignment="Center"/>
+
+                        <!-- 剩余时间 -->
+                        <TextBlock Grid.Column="3"
+                                   Text="{Binding RemainingTimeText, StringFormat='剩余 {0}'}"
+                                   FontSize="11"
+                                   Foreground="{StaticResource SecondaryTextColor}"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,12,0"/>
+
+                        <!-- 操作按钮 -->
+                        <StackPanel Grid.Column="4"
+                                    Orientation="Horizontal"
+                                    HorizontalAlignment="Right">
+                            <!-- 暂停按钮 -->
+                            <Button Content="暂停"
+                                    Style="{StaticResource FluentButton}"
+                                    Visibility="{Binding CanPause, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                    Click="PauseButton_Click"
+                                    Margin="0,0,4,0"/>
+
+                            <!-- 继续按钮 -->
+                            <Button Content="继续"
+                                    Style="{StaticResource FluentButton}"
+                                    Visibility="{Binding CanResume, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                    Click="ResumeButton_Click"
+                                    Margin="0,0,4,0"/>
+
+                            <!-- 取消按钮 -->
+                            <Button Content="取消"
+                                    Style="{StaticResource FluentButton}"
+                                    Visibility="{Binding CanCancel, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                    Click="CancelButton_Click"
+                                    Margin="0,0,4,0"/>
+
+                            <!-- 移除按钮 -->
+                            <Button Content="移除"
+                                    Style="{StaticResource FluentButton}"
+                                    Click="RemoveButton_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <!-- BooleanToVisibility 转换器 -->
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <!-- 主容器 -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部标题栏 -->
+        <Border Grid.Row="0"
+                Background="{StaticResource ThemeCardBackground}"
+                CornerRadius="12,12,0,0"
+                Padding="16,12">
+            <Border.Effect>
+                <DropShadowEffect Color="#1A000000"
+                                  BlurRadius="8"
+                                  ShadowDepth="2"
+                                  Opacity="0.3"
+                                  Direction="270"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 标题 -->
+                <StackPanel Grid.Column="0"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="下载管理"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource ThemeForeground}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding ActiveDownloadCount, StringFormat='({0} 个任务下载中)'}"
+                               FontSize="12"
+                               Foreground="{StaticResource SecondaryTextColor}"
+                               VerticalAlignment="Center"
+                               Margin="8,0,0,0"/>
+                </StackPanel>
+
+                <!-- 总速度 -->
+                <TextBlock Grid.Column="1"
+                           Text="{Binding TotalSpeedText, StringFormat='总速度: {0}'}"
+                           FontSize="12"
+                           Foreground="{StaticResource ThemeAccent}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+
+                <!-- 清空已完成按钮 -->
+                <Button Grid.Column="2"
+                        Content="清空已完成"
+                        Style="{StaticResource FluentButton}"
+                        Click="ClearCompletedButton_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- 总进度条 -->
+        <Border Grid.Row="1"
+                Background="{StaticResource ThemeCardBackground}"
+                Padding="16,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 进度条 -->
+                <ProgressBar Grid.Column="0"
+                             Value="{Binding TotalProgress}"
+                             Maximum="100"
+                             Style="{StaticResource FluentProgressBar}"
+                             Height="8"
+                             VerticalAlignment="Center"/>
+
+                <!-- 总进度百分比 -->
+                <TextBlock Grid.Column="1"
+                           Text="{Binding TotalProgressText}"
+                           FontSize="12"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource ThemeAccent}"
+                           Margin="12,0,0,0"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- 下载任务列表 -->
+        <Border Grid.Row="2"
+                Background="{StaticResource ThemeBackground}"
+                BorderBrush="{StaticResource ThemeBorder}"
+                BorderThickness="0,1,0,0"
+                CornerRadius="0,0,12,12">
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Padding="12">
+                <ItemsControl ItemsSource="{Binding DownloadTasks}"
+                              ItemTemplate="{StaticResource DownloadTaskTemplate}">
+                    <!-- 空状态提示 -->
+                    <ItemsControl.Style>
+                        <Style TargetType="ItemsControl">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding DownloadTasks.Count}" Value="0">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate>
+                                                <Grid VerticalAlignment="Center"
+                                                      HorizontalAlignment="Center"
+                                                      Height="200">
+                                                    <StackPanel VerticalAlignment="Center"
+                                                                HorizontalAlignment="Center">
+                                                        <TextBlock Text="暂无下载任务"
+                                                                   FontSize="16"
+                                                                   Foreground="{StaticResource SecondaryTextColor}"
+                                                                   HorizontalAlignment="Center"/>
+                                                        <TextBlock Text="添加新的下载任务后将在此处显示"
+                                                                   FontSize="12"
+                                                                   Foreground="{StaticResource DisabledTextColor}"
+                                                                   HorizontalAlignment="Center"
+                                                                   Margin="0,8,0,0"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ItemsControl.Style>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>
